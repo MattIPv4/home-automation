@@ -19,5 +19,6 @@ run_module() {
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)" || exit 1
 
 run_module database "$script_dir/backup-db.sh"
+run_module gdrive "$script_dir/backup-gdrive.sh"
 
 exit "$overall_exit"

@@ -1,0 +1,16 @@
+# rclone filter rules for this account, see https://rclone.org/filtering/
+# Rules are checked top to bottom against each file's path, and the first match wins.
+# Paths are relative to the root of the Drive, and native Google files are matched
+# by their exported names (e.g. Report.docx, Report.pdf).
+# Files excluded later are removed from Current and moved into the archive.
+# With no rules (everything commented out), everything is backed up.
+#
+# Blocklist, back up everything except some directories/files:
+# - /directory/**
+# - /specific/file.pdf
+# + **
+#
+# Allowlist, back up only some directories/files:
+# + /directory/**
+# + /specific/file.pdf
+# - **

@@ -1,2 +1,5 @@
 /data/
 /conf/s3.env
+/conf/gdrive/accounts.conf
+/conf/gdrive/*.filter
+/conf/rclone/

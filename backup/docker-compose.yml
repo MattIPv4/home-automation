@@ -8,12 +8,13 @@ services:
             - 'PGHOST=postgres'
             - 'PGUSER=postgres'
             - 'PGPASSWORD=postgres'
+            - 'RCLONE_CONFIG=/opt/scripts/rclone/rclone.conf'
         env_file:
             - './conf/s3.env'
         build:
             dockerfile_inline: |
                 FROM alpine:latest
-                RUN apk add --no-cache bash postgresql-client s3cmd
+                RUN apk add --no-cache bash coreutils postgresql-client s3cmd rclone
                 CMD ["bash", "/opt/scripts/backup.sh"]
         networks:
             - home-automation

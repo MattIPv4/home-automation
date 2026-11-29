@@ -1,0 +1,13 @@
+# One account per line; no spaces around separators.
+# rclone_remote|destinations|retention_days
+# rclone_remote is the name of a Google Drive remote in rclone.conf (without the
+# trailing colon). It is used verbatim as the account's backup directory name,
+# so must be unique.
+# Destinations: local (backup/data/gdrive/<remote>), s3 (S3_BUCKET/S3_DIRECTORY/
+# gdrive/<remote>, using conf/s3.env), or local,s3 / s3,local for both.
+# If conf/gdrive/<remote>.filter exists it is used as the account's rclone filter;
+# otherwise everything is included. Excluded destination files are archived.
+#
+# personal|local|30
+# work|s3|90
+# shared|local,s3|30

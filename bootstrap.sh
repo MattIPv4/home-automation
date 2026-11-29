@@ -38,6 +38,16 @@ sudo ufw allow 5432
 # Enable and expose home automation backup
 cp /opt/home-automation/backup/conf/s3.env.example /opt/home-automation/backup/conf/s3.env
 nano /opt/home-automation/backup/conf/s3.env || true
+cp /opt/home-automation/backup/conf/gdrive/accounts.conf.example /opt/home-automation/backup/conf/gdrive/accounts.conf
+nano /opt/home-automation/backup/conf/gdrive/accounts.conf || true
+mkdir -p /opt/home-automation/backup/conf/rclone
+chmod 700 /opt/home-automation/backup/conf/rclone
+for remote in $(sed -n 's/^\([a-zA-Z0-9_-]*\)|.*/\1/p' /opt/home-automation/backup/conf/gdrive/accounts.conf); do
+    cp /opt/home-automation/backup/conf/gdrive/account.filter.example "/opt/home-automation/backup/conf/gdrive/$remote.filter"
+    nano "/opt/home-automation/backup/conf/gdrive/$remote.filter" || true
+    sudo docker compose -f /opt/home-automation/backup/docker-compose.yml run --rm --build --no-deps backup \
+        rclone config create "$remote" drive scope=drive.readonly --all
+done
 sudo systemctl link /opt/home-automation/backup/backup.service
 sudo systemctl enable /opt/home-automation/backup/backup.timer
 sudo systemctl start backup.timer
