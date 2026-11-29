@@ -3,7 +3,7 @@ services:
         container_name: backup
         volumes:
             - './data:/opt/backup'
-            - './conf/entrypoint.sh:/opt/scripts/entrypoint.sh'
+            - './conf:/opt/scripts'
         environment:
             - 'PGHOST=postgres'
             - 'PGUSER=postgres'
@@ -13,8 +13,8 @@ services:
         build:
             dockerfile_inline: |
                 FROM alpine:latest
-                RUN apk add --no-cache postgresql-client s3cmd
-                CMD ["/bin/sh", "/opt/scripts/entrypoint.sh"]
+                RUN apk add --no-cache bash postgresql-client s3cmd
+                CMD ["bash", "/opt/scripts/backup.sh"]
         networks:
             - home-automation
 
