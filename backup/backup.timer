@@ -1,0 +1,10 @@
+[Unit]
+Description=Home Automation: Backup Daily
+
+[Timer]
+OnCalendar=*-*-* 02:00:00
+Persistent=true
+Unit=backup.service
+
+[Install]
+WantedBy=timers.target

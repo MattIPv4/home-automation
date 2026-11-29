@@ -5,12 +5,10 @@ After=docker.service
 
 [Service]
 Type=oneshot
-RemainAfterExit=yes
 TimeoutStartSec=0
 
 WorkingDirectory=/opt/home-automation/backup
-ExecStart=docker compose up -d --build
-ExecStop=docker compose down
+ExecStart=docker compose run --rm --build --no-deps backup
 
 [Install]
 WantedBy=multi-user.target
