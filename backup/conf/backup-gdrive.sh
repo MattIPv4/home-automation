@@ -123,6 +123,8 @@ for entry in "${entries[@]}"; do
                     --union-upstreams "$upstreams" --union-search-policy epall \
                     --backup-dir "$destination/Archive/$date_stamp" \
                     --suffix "$archive_suffix" --suffix-keep-extension \
+                    --drive-skip-dangling-shortcuts \
+                    --stats 1m --stats-one-line --stats-log-level NOTICE \
                     --update "${filter_args[@]}" "${rclone_args[@]}"
 
                 # Skip the retention purge if this is a dry run
