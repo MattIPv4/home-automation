@@ -119,9 +119,9 @@ for entry in "${entries[@]}"; do
 
                 # Sync the account to the mirror, moving deleted and changed files into today's archive
                 # Native Google files have no size or hash, so --update skips them using modification times
-                rclone sync :union: "$destination/Current" \
+                rclone sync :union: "$destination/Current/" \
                     --union-upstreams "$upstreams" --union-search-policy epall \
-                    --backup-dir "$destination/Archive/$date_stamp" \
+                    --backup-dir "$destination/Archive/$date_stamp/" \
                     --suffix "$archive_suffix" --suffix-keep-extension \
                     --drive-skip-dangling-shortcuts \
                     --stats 1m --stats-one-line --stats-log-level NOTICE \
@@ -135,10 +135,10 @@ for entry in "${entries[@]}"; do
 
                 # Create the archive if needed, as listing a missing directory fails on the first run
                 archive="$destination/Archive"
-                rclone mkdir "$archive" "${rclone_args[@]}"
+                rclone mkdir "$archive/" "${rclone_args[@]}"
 
                 # Read in all the archive folders
-                folders=$(rclone lsf "$archive" --dirs-only "${rclone_args[@]}")
+                folders=$(rclone lsf "$archive/" --dirs-only "${rclone_args[@]}")
 
                 # Store the retention cutoff date, which needs GNU date from coreutils as BusyBox date lacks relative dates
                 cutoff=$(date -u -d "$days days ago" +%Y-%m-%d)
@@ -160,7 +160,7 @@ for entry in "${entries[@]}"; do
 
                     if [[ "$archive_day" < "$cutoff" ]]; then
                         echo "Purging archive folder: $archive/$archive_day"
-                        if ! rclone delete "$archive/$archive_day" --min-age "${days}d" --rmdirs "${rclone_args[@]}"; then
+                        if ! rclone delete "$archive/$archive_day/" --min-age "${days}d" --rmdirs "${rclone_args[@]}"; then
                             echo "Failed to purge archive folder: $archive/$archive_day" >&2
                             destination_exit=1
                         fi
